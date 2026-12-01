@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>안산 청년 혜택 알리미</title>
+<title>ANS:ER — 앤서</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2256 106 183 183%22%3E%3Crect x=%2256%22 y=%22106%22 width=%22183%22 height=%22183%22 rx=%2244%22 fill=%22%23321A88%22/%3E%3Crect x=%2284%22 y=%22151%22 width=%22125%22 height=%2283%22 rx=%2215%22 fill=%22%23FFFFFF%22/%3E%3Cpath d=%22M110 226H149.2L110 256.5z%22 fill=%22%23FFFFFF%22/%3E%3Cpath d=%22M117 190L139 210L176.5 171.5%22 fill=%22none%22 stroke=%22%2336A2C9%22 stroke-width=%2213%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,13 +42,13 @@ h1, h2, h3 { text-wrap: balance; }
 .app { max-width: 440px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
 main { flex: 1; padding-bottom: 150px; }
 
-/* 상단 바: 뒤로 · 워드마크 · 마감 알림 */
+/* 상단 바: 뒤로 · ANS:ER 로고 · 마감 알림 */
 .top { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 8px 12px; background: rgba(255, 255, 255, .95); }
 .top-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); text-decoration: none; }
 .top-btn .dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--urgent); border: 2px solid var(--bg); box-sizing: content-box; }
-.wordmark { justify-self: center; display: inline-flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
-.wordmark i { font-style: normal; color: var(--primary); }
-.mark { width: 26px; height: 26px; border-radius: 8px; background: var(--hero); color: #fff; display: grid; place-items: center; }
+/* 12/1 앱 이름 변경: 글자 워드마크 → ANS:ER(앤서) 로고. 흰 바탕이라 아이콘은 보라 · 흰 말풍선, 'ANS'는 대표색, ':ER'는 보조색 */
+.wordmark { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; border-radius: 12px; text-decoration: none; }
+.logo { display: block; width: 96px; height: 32px; }
 
 .page-title { margin: 0; padding: 10px 20px 14px; font-size: 22px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
 .note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
@@ -323,7 +324,7 @@ nav.tabs a[aria-current="page"] { color: var(--primary); font-weight: 700; }
   <header class="top">
     <a class="top-btn" id="top-back" href="#results" aria-label="뒤로" hidden><svg class="i" width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg></a>
     <span id="top-space" aria-hidden="true"></span>
-    <a class="wordmark" href="#results"><span class="mark" aria-hidden="true"><svg class="i" width="16" height="16" viewBox="0 0 16 16"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3z"/><path d="M6.5 14a1.6 1.6 0 0 0 3 0"/></svg></span><span><i>안산</i> 혜택알리미</span></a>
+    <a class="wordmark" href="#results" aria-label="ANS:ER 앤서"><svg class="logo" width="96" height="32" viewBox="56 106 551 183" aria-hidden="true" focusable="false"><rect x="56" y="106" width="183" height="183" rx="44" fill="#321A88"/><rect x="84" y="151" width="125" height="83" rx="15" fill="#FFFFFF"/><path d="M110 226H149.2L110 256.5z" fill="#FFFFFF"/><path d="M117 190L139 210L176.5 171.5" fill="none" stroke="#36A2C9" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path fill="#321A88" d="M323.98 235 320.64 222.24H298.55L295.12 235H274.93L297.12 166.71H321.6L344.07 235ZM313.88 196.05Q313.4 194.24 312.55 190.86Q311.69 187.48 310.83 183.86Q309.98 180.24 309.5 177.95Q309.12 180.24 308.31 183.67Q307.5 187.1 306.69 190.43Q305.88 193.76 305.31 196.05L302.36 207.19H316.83ZM412.38 235H388.29L363.43 187.1H363.05Q363.24 189.29 363.43 192.38Q363.62 195.48 363.76 198.62Q363.9 201.76 363.9 204.33V235H347.62V167H371.62L396.38 214.24H396.67Q396.57 212.05 396.38 209.1Q396.19 206.14 396.1 203.1Q396 200.05 396 197.76V167H412.38ZM467.31 214.33Q467.31 219.86 464.5 224.81Q461.69 229.76 455.83 232.86Q449.98 235.95 440.64 235.95Q435.98 235.95 432.5 235.52Q429.02 235.1 425.98 234.14Q422.93 233.19 419.69 231.67V215.29Q425.21 218.05 430.83 219.52Q436.45 221 441.02 221Q443.79 221 445.5 220.33Q447.21 219.67 448.07 218.52Q448.93 217.38 448.93 215.95Q448.93 214.14 447.69 212.9Q446.45 211.67 443.79 210.33Q441.12 209 436.64 207Q432.83 205.29 429.79 203.38Q426.74 201.48 424.6 199.1Q422.45 196.71 421.31 193.52Q420.17 190.33 420.17 185.95Q420.17 179.38 423.4 174.95Q426.64 170.52 432.4 168.29Q438.17 166.05 445.79 166.05Q452.45 166.05 457.79 167.52Q463.12 169 467.31 170.9L461.69 185.1Q457.31 183.1 453.07 181.9Q448.83 180.71 445.21 180.71Q442.83 180.71 441.31 181.29Q439.79 181.86 439.07 182.86Q438.36 183.86 438.36 185.1Q438.36 186.71 439.6 187.95Q440.83 189.19 443.74 190.67Q446.64 192.14 451.69 194.43Q456.64 196.62 460.12 199.24Q463.6 201.86 465.45 205.43Q467.31 209 467.31 214.33Z"/><g fill="#36A2C9"><circle cx="481.5" cy="196" r="10.5"/><circle cx="481.5" cy="226" r="10.5"/><path d="M541.19 235H500.81V167H541.19V181.76H519.19V192.43H539.57V207.19H519.19V220.05H541.19ZM570.14 167Q579.38 167 585.52 169.29Q591.67 171.57 594.76 176Q597.86 180.43 597.86 187.1Q597.86 191.19 596.48 194.62Q595.1 198.05 592.52 200.71Q589.95 203.38 586.33 205.38L606.14 235H585.29L570.9 210.24H566.24V235H547.86V167ZM569.86 180.9H566.24V196.43H569.67Q573.86 196.43 576.57 194.57Q579.29 192.71 579.29 187.95Q579.29 185.76 578.33 184.19Q577.38 182.62 575.29 181.76Q573.19 180.9 569.86 180.9Z"/></g></svg></a>
     <a class="top-btn" id="top-bell" href="#calendar" aria-label="마감 캘린더"><svg class="i" width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3z"/><path d="M6.5 14a1.6 1.6 0 0 0 3 0"/></svg><span class="dot" id="bell-dot" hidden></span></a>
   </header>
   <main id="view"></main>
@@ -358,7 +359,7 @@ nav.tabs a[aria-current="page"] { color: var(--primary); font-weight: 700; }
 <script>
 /* ===== 판정 엔진 (code/v3/judge.js 그대로) ===== */
 /**
- * 안산시 청년 혜택 알리미 — 판정 엔진 v3 (브라우저/Node 공용, 의존성 없음)
+ * ANS:ER(앤서) — 판정 엔진 v3 (브라우저/Node 공용, 의존성 없음)
  *
  * judgeAll(policies, profile, today) → 정책별 결과 배열
  *   policies : policies_v3.json 의 policies 배열
@@ -603,7 +604,7 @@ const POLICIES = DATA.policies;
 
 /* ===== 공고문 질의응답 엔진 (code/v3/rag/rag.js 그대로) · 코퍼스 · 의미 검색용 문서 벡터 ===== */
 /**
- * 안산시 청년 혜택 알리미 — 공고문 질의응답(RAG) 엔진 v2 (브라우저/Node 공용, 의존성 없음)
+ * ANS:ER(앤서) — 공고문 질의응답(RAG) 엔진 v2 (브라우저/Node 공용, 의존성 없음)
  *
  * const rag = RAG.create({ corpus, policies, judgePolicy });
  * const a = rag.answer('청년월세 얼마 받아요?', { profile, today, page });
@@ -1085,7 +1086,7 @@ const RAG = (() => {
       return { system: CHECK_SYSTEM, user: `[자료]\n${body}\n\n[질문] ${query}\n\n[자료만 보고 답할 수 있나요? 예 또는 아니오]` };
     }
     const SYSTEM = [
-      "당신은 '안산 청년 혜택 알리미'의 공고문 안내 도우미입니다. 아래 규칙을 지켜 한국어 존댓말(해요체)로 답하세요.",
+      "당신은 안산 청년 혜택 안내 서비스 'ANS:ER(앤서)'의 공고문 안내 도우미입니다. 아래 규칙을 지켜 한국어 존댓말(해요체)로 답하세요.",
       '1. [자료]에 적힌 내용만 사용합니다. 자료에 없는 내용은 지어내지 말고 "수집한 공고 자료에는 그 내용이 없어요. 원문에서 확인해 주세요."라고 답합니다.',
       '2. 자격을 직접 판정하지 않습니다. [자료]에 "내 조건 판정 결과"가 있으면 그 결과를 그대로 전하고 이유를 설명합니다.',
       '3. 금액·날짜·나이·전화번호는 자료에 적힌 숫자 그대로 씁니다.',
@@ -1497,7 +1498,7 @@ const RAG = (() => {
 
   // 모델에게 먼저 묻는 판정: 이 자료로 답할 수 있나
   const CHECK_SYSTEM = [
-    "당신은 '안산 청년 혜택 알리미'의 자료 확인 담당입니다.",
+    "당신은 안산 청년 혜택 안내 서비스 'ANS:ER(앤서)'의 자료 확인 담당입니다.",
     '[자료]만 보고 [질문]에 답할 수 있으면 "예", 답할 수 없으면 "아니오"라고 한 낱말로만 답하세요.',
     '비슷한 내용이 있어도 질문이 묻는 것(예: 지급일, 제출 서류, 사용처, 이자율)이 자료에 적혀 있지 않으면 "아니오"입니다.',
   ].join('\n');
