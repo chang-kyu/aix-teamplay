@@ -1,5 +1,5 @@
 /**
- * 안산시 청년 혜택 알리미 — 판정 엔진 v3 (브라우저/Node 공용, 의존성 없음)
+ * ANS:ER(앤서) — 판정 엔진 v3 (브라우저/Node 공용, 의존성 없음)
  *
  * judgeAll(policies, profile, today) → 정책별 결과 배열
  *   policies : policies_v3.json 의 policies 배열
