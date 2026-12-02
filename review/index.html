@@ -8,99 +8,229 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 :root {
-  --page: #F4F3F9; --bg: #FFFFFF; --soft: #F6F6FA; --ink: #17181F; --ink2: #454856; --muted: #6E7281;
-  --line: #E6E5EF; --field: #D4D5E0; --primary: #321A88; --primary-soft: #ECE8F7; --secondary: #36A2C9;
-  --secondary-ink: #17708F; --secondary-soft: #E4F3F9; --good: #0B7A5E; --good-bg: #DDF5EC;
-  --warn: #8A5A00; --warn-bg: #FFF2CC; --no: #B4312F; --no-bg: #FDEBEB;
+  --page: #F3F2F8; --bg: #FFFFFF; --soft: #F6F5FA; --ink: #16161F; --ink2: #3F4152; --muted: #6C6F80; --faint: #9A9CAB;
+  --line: #E4E2EE; --field: #CFCFDC; --primary: #321A88; --primary-2: #4A30A8; --primary-soft: #EEEAF8;
+  --secondary: #36A2C9; --secondary-ink: #136A88; --secondary-soft: #E3F2F8;
+  --good: #0B7A5E; --good-bg: #DFF5EC; --warn: #8A5A00; --warn-bg: #FFF3D1; --no: #B4312F; --no-bg: #FCEBEB;
+  --shadow: 0 1px 2px rgba(22,22,31,.04), 0 4px 16px rgba(22,22,31,.05);
   --font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--font); word-break: keep-all; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.6 var(--font); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
 a { color: var(--secondary-ink); }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 140px; }
-header h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
-header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-.meta { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--ink2); }
-.meta b { color: var(--ink); }
-.load { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
-.load label { display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px dashed var(--field); background: var(--bg); cursor: pointer; }
-.load input[type=file] { width: 180px; font-size: 12px; }
-h2 { margin: 28px 0 10px; font-size: 17px; display: flex; align-items: baseline; gap: 8px; }
-h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
-.card { margin-top: 10px; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-.card.done-apply { border-color: var(--good); }
-.card.done-retire { border-color: var(--no); }
-.card.done-keep, .card.done-ignore { border-color: var(--field); }
-.top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-.top h3 { margin: 0; font-size: 16px; line-height: 1.4; }
-.pill { flex: none; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--ink2); }
-.k-update { background: var(--secondary-soft); color: var(--secondary-ink); }
-.k-add { background: var(--primary-soft); color: var(--primary); }
-.k-retire { background: var(--no-bg); color: var(--no); }
-.k-check { background: var(--warn-bg); color: var(--warn); }
-.reason { margin: 0; font-size: 14px; color: var(--ink2); }
-.notes { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 13.5px; list-style: none; display: flex; flex-direction: column; gap: 2px; }
-.src { font-size: 13px; color: var(--muted); }
-blockquote { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 13.5px; color: var(--ink2); }
-blockquote b { display: block; font-size: 12px; margin-bottom: 2px; }
-.ok { color: var(--good); } .bad { color: var(--no); }
-.diff { display: grid; grid-template-columns: 74px minmax(0,1fr) minmax(0,1fr); gap: 6px 10px; font-size: 13.5px; align-items: center; }
-.diff .h { font-size: 12px; color: var(--muted); font-weight: 600; }
-.diff .old { color: var(--muted); }
-.form { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 8px 10px; align-items: center; font-size: 13.5px; }
-.form label { color: var(--muted); }
-.form input, .form select, .form textarea, .diff input { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--field); background: var(--bg); font-size: 14px; }
-.form textarea { min-height: 54px; resize: vertical; }
+code { padding: 1px 6px; border-radius: 6px; background: var(--soft); font-size: .92em; }
+
+/* ---------- 상단 ---------- */
+.hero { background: linear-gradient(135deg, #2A1474 0%, #321A88 55%, #3E62B0 100%); color: #fff; }
+.hero .in { max-width: 920px; margin: 0 auto; padding: 28px 20px 84px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; opacity: .85; }
+.brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); display: inline-block; }
+.hero h1 { margin: 10px 0 6px; font-size: 28px; letter-spacing: -0.03em; line-height: 1.3; }
+.hero p { margin: 0; font-size: 15px; opacity: .85; max-width: 600px; }
+.wrap { max-width: 920px; margin: -60px auto 0; padding: 0 20px 150px; }
+
+.panel { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stat { padding: 18px 18px 16px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat .l { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.stat .l i { width: 8px; height: 8px; border-radius: 3px; display: inline-block; }
+.stat .n { margin-top: 4px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.stat .n small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.stat.total .n { color: var(--primary); }
+.metaline { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); }
+.metaline b { color: var(--ink2); font-weight: 600; }
+
+/* 사용법 */
+details.howto { margin-top: 14px; }
+details.howto > summary { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
+details.howto > summary::-webkit-details-marker { display: none; }
+details.howto > summary::after { content: '펼치기'; font-size: 13px; font-weight: 600; color: var(--secondary-ink); }
+details.howto[open] > summary::after { content: '접기'; }
+.steps { list-style: none; margin: 0; padding: 0 18px 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.steps li { padding: 14px; border-radius: 14px; background: var(--soft); font-size: 13.5px; color: var(--ink2); line-height: 1.55; }
+.steps li b.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; margin-bottom: 8px; }
+.steps li strong { color: var(--ink); }
+
+/* 필터 */
+.filters { position: sticky; top: 0; z-index: 5; margin: 22px -20px 0; padding: 12px 20px; background: rgba(243,242,248,.92); backdrop-filter: blur(8px); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 14px; font-weight: 600; color: var(--ink2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.tab span { font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.tab[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tab[aria-pressed=true] span { background: rgba(255,255,255,.2); color: #fff; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink2); cursor: pointer; user-select: none; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* 섹션 */
+.sec { margin-top: 26px; }
+.sec-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.sec-h h2 { margin: 0; font-size: 18px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.sec-h h2 i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.sec-h h2 small { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.bulk { min-height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--field); background: var(--bg); font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer; }
+.bulk:hover { border-color: var(--ink2); }
+
+/* 카드 */
+.card { position: relative; margin-top: 12px; padding: 18px 20px 16px 24px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; transition: opacity .15s, border-color .15s; }
+.card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--kc, var(--field)); }
+.card.k-update { --kc: var(--secondary); } .card.k-add { --kc: var(--primary); } .card.k-retire { --kc: var(--no); } .card.k-check { --kc: #E0A100; }
+.card.decided { background: #FCFCFE; }
+.card.decided .body, .card.decided .evi, .card.decided .notes { display: none; }
+.card.decided .reason { color: var(--muted); }
+.head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.head .t { min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.chip { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--soft); color: var(--ink2); }
+.chip.id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; background: var(--soft); color: var(--muted); }
+.chip.kind-update { background: var(--secondary-soft); color: var(--secondary-ink); }
+.chip.kind-add { background: var(--primary-soft); color: var(--primary); }
+.chip.kind-retire { background: var(--no-bg); color: var(--no); }
+.chip.kind-check { background: var(--warn-bg); color: var(--warn); }
+.chip.late { background: var(--no-bg); color: var(--no); }
+.chip.ready { background: var(--good-bg); color: var(--good); }
+.head h3 { margin: 0; font-size: 17px; line-height: 1.45; letter-spacing: -0.01em; }
+.verdict { flex: none; padding: 5px 11px; border-radius: 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.verdict.apply { background: var(--good-bg); color: var(--good); }
+.verdict.retire { background: var(--no-bg); color: var(--no); }
+.verdict.keep, .verdict.ignore { background: var(--soft); color: var(--ink2); }
+.reason { margin: 0; font-size: 15px; color: var(--ink); }
+.notes { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 14px; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.staged { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--good-bg); color: var(--good); font-size: 14px; font-weight: 600; }
+.evi { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); font-size: 14px; color: var(--ink2); border-left: 3px solid var(--field); }
+.evi.ok { border-left-color: var(--good); } .evi.bad { border-left-color: var(--no); }
+.evi b { display: block; font-size: 12px; margin-bottom: 3px; }
+.evi.ok b { color: var(--good); } .evi.bad b { color: var(--no); }
+
+/* 기간 비교 */
+.cmp { display: grid; grid-template-columns: minmax(0,1fr) 36px minmax(0,1fr); gap: 0; align-items: stretch; }
+.cmp .box { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); display: flex; flex-direction: column; gap: 8px; }
+.cmp .box.new { background: var(--bg); border-color: var(--secondary); box-shadow: 0 0 0 3px var(--secondary-soft); }
+.cmp .cap { font-size: 12px; font-weight: 700; color: var(--muted); }
+.cmp .box.new .cap { color: var(--secondary-ink); }
+.cmp .arrow { display: grid; place-items: center; color: var(--secondary); font-size: 20px; font-weight: 800; }
+.cmp .row { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 8px; align-items: center; font-size: 14px; }
+.cmp .row .k { font-size: 12.5px; color: var(--muted); }
+.cmp .old .v { color: var(--ink2); }
+
+/* 새 사업 입력 */
+.form { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 10px 12px; align-items: center; font-size: 14px; padding: 14px; border-radius: 12px; background: var(--soft); }
+.form label { color: var(--muted); font-size: 13px; font-weight: 600; }
+.form label.req::after { content: ' *'; color: var(--no); }
+input.f, select.f, textarea.f { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--field); background: var(--bg); font-size: 14.5px; }
+input.f:focus, select.f:focus, textarea.f:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px var(--primary-soft); }
+textarea.f { min-height: 60px; resize: vertical; }
 .row2 { display: flex; gap: 8px; }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.acts button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--field); background: var(--bg); font-weight: 600; cursor: pointer; }
-.acts button[aria-pressed=true][data-d=apply] { background: var(--good); border-color: var(--good); color: #fff; }
-.acts button[aria-pressed=true][data-d=retire] { background: var(--no); border-color: var(--no); color: #fff; }
-.acts button[aria-pressed=true][data-d=keep], .acts button[aria-pressed=true][data-d=ignore] { background: var(--ink2); border-color: var(--ink2); color: #fff; }
-.memo { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--line); font-size: 13.5px; }
-.err { color: var(--no); font-size: 13px; margin: 0; }
-.staged { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--good-bg); color: var(--good); font-size: 13.5px; font-weight: 600; }
-.empty { margin-top: 24px; padding: 24px; border-radius: 16px; background: var(--bg); text-align: center; color: var(--muted); }
-.bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); }
-.bar div.in { max-width: 860px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-.bar .count { font-size: 14px; color: var(--ink2); }
+.related { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* 아래 정보 + 결정 */
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
+.src a.open { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: var(--secondary-soft); color: var(--secondary-ink); font-weight: 700; text-decoration: none; }
+.src a.open:hover { background: #d2eaf4; }
+.acts { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); gap: 2px; }
+.acts button { min-height: 38px; padding: 0 16px; border-radius: 9px; border: 0; background: transparent; font-weight: 700; font-size: 14px; color: var(--ink2); cursor: pointer; }
+.acts button:hover { background: var(--bg); }
+.acts button[aria-pressed=true][data-d=apply] { background: var(--good); color: #fff; }
+.acts button[aria-pressed=true][data-d=retire] { background: var(--no); color: #fff; }
+.acts button[aria-pressed=true][data-d=keep], .acts button[aria-pressed=true][data-d=ignore] { background: var(--ink2); color: #fff; }
+.effect { margin: 0; font-size: 13px; color: var(--muted); }
+.memo { width: 100%; padding: 8px 11px; border-radius: 10px; border: 1px dashed var(--field); background: transparent; font-size: 13.5px; }
+.memo:focus { border-style: solid; border-color: var(--primary); outline: none; }
+.errs:empty { display: none; }
+.err { color: var(--no); font-size: 13.5px; margin: 0; font-weight: 600; }
+
+.empty { margin-top: 24px; padding: 40px 24px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); text-align: center; color: var(--muted); }
+.empty b { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+details.adv { margin-top: 30px; font-size: 13px; color: var(--muted); }
+details.adv summary { cursor: pointer; }
+details.adv .load { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+details.adv label { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--field); background: var(--bg); cursor: pointer; }
+details.adv input[type=file] { width: 190px; font-size: 12px; }
+
+/* 하단 바 */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(22,22,31,.06); }
+.bar .in { max-width: 920px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.prog { flex: 1 1 260px; min-width: 220px; }
+.prog .txt { font-size: 14px; color: var(--ink2); display: flex; justify-content: space-between; gap: 8px; }
+.prog .txt b { color: var(--ink); }
+.prog .warn { color: var(--no); font-weight: 600; }
+.prog .track { margin-top: 6px; height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.prog .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width .25s; }
 .bar .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.bar button { min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; font-weight: 700; cursor: pointer; background: var(--primary); color: #fff; }
+.bar button { min-height: 46px; padding: 0 20px; border-radius: 12px; border: 0; font-weight: 700; font-size: 15px; cursor: pointer; background: var(--primary); color: #fff; }
+.bar button:hover:not(:disabled) { background: var(--primary-2); }
 .bar button.sec { background: var(--primary-soft); color: var(--primary); }
-.bar button:disabled { opacity: .45; cursor: not-allowed; }
-.howto { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--secondary-soft); font-size: 13.5px; color: var(--ink2); }
-.howto ol { margin: 6px 0 0; padding-left: 20px; }
-.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13.5px; }
-@media (max-width: 560px) { .diff { grid-template-columns: 60px minmax(0,1fr); } .diff .old { display: none; } .diff .h.oldh { display: none; } .form { grid-template-columns: 1fr; } }
+.bar button:disabled { opacity: .4; cursor: not-allowed; }
+.toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 20; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; box-shadow: var(--shadow); max-width: calc(100% - 32px); text-align: center; }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat { border-bottom: 1px solid var(--line); }
+  .stat:nth-child(3) { border-right: 0; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .hero h1 { font-size: 23px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat.total { grid-column: 1 / -1; border-right: 0; }
+  .stat:nth-child(3) { border-right: 1px solid var(--line); }
+  .steps { grid-template-columns: 1fr; }
+  .cmp { grid-template-columns: 1fr; gap: 6px; }
+  .cmp .arrow { transform: rotate(90deg); height: 24px; }
+  .form { grid-template-columns: 1fr; gap: 4px 0; }
+  .form label { margin-top: 6px; }
+  .acts { width: 100%; } .acts button { flex: 1; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .tab { flex: none; }
+  .bar .in { padding: 10px 14px; gap: 8px; }
+  .bar .btns { width: 100%; } .bar button { flex: 1; min-height: 42px; padding: 0 10px; font-size: 14px; }
+  .wrap { padding-bottom: 190px; }
+}
 </style>
 </head>
 <body>
+<section class="hero"><div class="in">
+  <span class="brand"><i></i>ANS:ER · 운영자 검수</span>
+  <h1>데이터 검수</h1>
+  <p>매일 아침 안산시청 고시·공고를 읽고 만든 제안이에요. 원문을 확인하고 항목마다 결정한 뒤, 아래에서 결정 파일을 내려받아 올리면 돼요.</p>
+</div></section>
+
 <div class="wrap">
-  <header>
-    <h1>데이터 검수</h1>
-    <p>매일 아침 안산시청 고시·공고를 확인해서 만든 제안이에요. 항목마다 반영 / 유지 / 폐기를 고르고, 아래에서 결정 파일을 만들어 올리면 돼요.</p>
-  </header>
-  <div class="meta" id="meta">불러오는 중…</div>
-  <div class="load">
-    <span>다른 파일로 보기:</span>
-    <label>queue.json <input type="file" id="f-queue" accept=".json"></label>
-    <label>overrides.json <input type="file" id="f-ov" accept=".json"></label>
+  <div class="panel">
+    <div class="stats" id="stats"></div>
+    <div class="metaline" id="meta">불러오는 중…</div>
   </div>
-  <div class="howto">
-    <b>반영하는 법</b>
-    <ol>
-      <li><b>"Merge 하면 추가"</b> 표시가 있는 새 사업은 이미 다 채워져 있어요. 괜찮으면 건드리지 않고 4번으로 가면 돼요.</li>
-      <li>그 밖의 항목(칸 채우기 필요·폐기·확인)이나 빼고 싶은 새 사업만 결정 버튼을 눌러요.</li>
-      <li>버튼을 눌렀다면: 맨 아래 <b>결정 파일 내려받기</b> → 깃허브에서 브랜치를 <b>data-review</b>로 바꾸고 <code>src</code> 폴더에 <b>Add file → Upload files</b>로 올려요.</li>
-      <li>자동 빌드가 끝나면 "데이터 검수 요청" PR을 <b>Merge</b> 해요. 1~2분 뒤 사이트에 반영돼요.</li>
+
+  <details class="howto panel">
+    <summary>반영하는 법 (4단계)</summary>
+    <ol class="steps">
+      <li><b class="num">1</b><br><strong>"Merge 하면 추가"</strong> 새 사업은 이미 다 채워져 있어요. 괜찮으면 그대로 두세요.</li>
+      <li><b class="num">2</b><br>나머지 항목은 <strong>원문 열기</strong>로 확인하고 결정 버튼을 눌러요. 애매하면 <strong>유지</strong>.</li>
+      <li><b class="num">3</b><br>아래 <strong>결정 파일 내려받기</strong> → 깃허브 <strong>data-review</strong> 브랜치의 <code>src</code>에 업로드해요.</li>
+      <li><b class="num">4</b><br>자동 빌드가 끝나면 "데이터 검수 요청" PR을 <strong>Merge</strong>. 1~2분 뒤 사이트에 반영돼요.</li>
     </ol>
-  </div>
+  </details>
+
+  <div class="filters" id="filters"></div>
   <main id="list"></main>
+
+  <details class="adv">
+    <summary>다른 파일로 보기 (고급)</summary>
+    <div class="load">
+      <label>queue.json <input type="file" id="f-queue" accept=".json"></label>
+      <label>overrides.json <input type="file" id="f-ov" accept=".json"></label>
+    </div>
+  </details>
 </div>
+
 <div class="bar"><div class="in">
-  <span class="count" id="count">0건 결정</span>
+  <div class="prog">
+    <div class="txt"><span id="count">0건 결정</span><span id="warn" class="warn"></span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
   <span class="btns">
     <button type="button" class="sec" id="copy">결정 파일 복사</button>
     <button type="button" id="download">결정 파일 내려받기</button>
@@ -113,25 +243,30 @@ const params = new URLSearchParams(location.search);
 const REPO = params.get('repo') || 'chang-kyu/aix-teamplay';
 const BRANCH = params.get('branch') || 'data-review';
 const RAW = (path, br) => `https://raw.githubusercontent.com/${REPO}/${br}/${path}`;
-const KIND = { update: ['기간 업데이트', '기존 사업의 새 공고를 찾았어요'], add: ['새 사업 후보', '처음 보는 청년 대상 공고예요'],
-               retire: ['폐기 검토', '오래 새 회차가 없어요'], check: ['확인 필요', '사람이 원문을 한 번 봐야 해요'] };
+const KIND = { update: ['기간 업데이트', '기존 사업의 새 공고를 찾았어요', 'var(--secondary)'],
+               add: ['새 사업 후보', '처음 보는 청년 대상 공고예요', 'var(--primary)'],
+               retire: ['폐기 검토', '오래 새 회차가 없어요', 'var(--no)'],
+               check: ['확인 필요', '사람이 원문을 한 번 봐야 해요', '#E0A100'] };
 const LABEL = { apply: '반영', keep: '유지', ignore: '무시', retire: '폐기' };
+const EFFECT = { apply: '결정 파일을 올리면 사이트에 반영돼요.', keep: '사이트는 그대로 두고, 이 알림만 다시 묻지 않아요.',
+                 ignore: '이 제안은 버려요. 사이트는 바뀌지 않아요.', retire: '이 사업을 목록과 앤서 AI에서 빼요.' };
 const RES = { R1: '안산 주민등록', R2: '안산 거주기간', R4: '안산 주민등록 + 경기도 거주기간', R6: '안산 주민등록 또는 안산 소재 학교·직장·사업장',
               R7: '거주 무관', R8: '경기도 거주', R10: '안산 외 지역 거주자만' };
 const CATS = ['교육일자리', '주거복지', '참여권리', '문화예술'];
 const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const state = { queue: null, ov: null, from: '', choice: {}, edits: {}, memo: {} };
+const state = { queue: null, ov: null, from: '', choice: {}, edits: {}, memo: {}, tab: 'all', pending: false };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (x) => JSON.parse(JSON.stringify(x));
-function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+const fmt = (d) => d ? d.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, dd) => `${y}.${+m}.${+dd}`) : '-';
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2800); }
 
 async function getJSON(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
 async function load() {
   try {
     state.queue = await getJSON(RAW('review/queue.json', BRANCH));
     state.ov = await getJSON(RAW('src/overrides.json', BRANCH));
-    state.from = `${REPO} · ${BRANCH} 브랜치 (검수 대기 중인 PR)`;
+    state.from = `${BRANCH} 브랜치 (검수 대기 중인 PR)`;
   } catch (e) {
     try {   // 열린 검수 PR이 없으면 이 사이트에 배포된 마지막 상태
       state.queue = await getJSON('./queue.json');
@@ -139,7 +274,7 @@ async function load() {
       state.from = '배포된 마지막 상태 (지금 열린 검수 PR 없음)';
     } catch (e2) {
       state.queue = { items: [] }; state.ov = {};
-      state.from = '파일을 불러오지 못했어요. 위에서 queue.json과 overrides.json을 직접 열어 주세요.';
+      state.from = '파일을 불러오지 못했어요. 맨 아래 "다른 파일로 보기"에서 직접 열어 주세요.';
     }
   }
   render();
@@ -166,46 +301,69 @@ function problems(it) {
   return p;
 }
 
+function bodyOf(it, a) {
+  if (it.kind === 'update' && a) {
+    const b = it.before.apply;
+    return `<div class="body cmp">
+      <div class="box old"><span class="cap">지금 사이트</span>
+        <div class="row"><span class="k">시작일</span><span class="v">${esc(fmt(b.start))}</span></div>
+        <div class="row"><span class="k">마감일</span><span class="v">${esc(fmt(b.end))}</span></div>
+        <div class="row"><span class="k">안내</span><span class="v">${esc(b.periodText || '-')}</span></div>
+        <div class="row"><span class="k">출처</span><span class="v"><a href="${esc(it.before.sourceUrl)}" target="_blank" rel="noopener">지금 출처 ↗</a></span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="box new"><span class="cap">바꿀 값 (고칠 수 있어요)</span>
+        <div class="row"><span class="k">시작일</span><input class="f" type="date" data-f="apply.start" value="${esc(a.apply.start || '')}"></div>
+        <div class="row"><span class="k">마감일</span><input class="f" type="date" data-f="apply.end" value="${esc(a.apply.end || '')}"></div>
+        <div class="row"><span class="k">안내</span><input class="f" data-f="apply.periodText" value="${esc(a.apply.periodText || '')}"></div>
+        <div class="row"><span class="k">출처</span><span><a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener">새 공고 ↗</a></span></div>
+      </div>
+    </div>`;
+  }
+  if (it.kind === 'add' && a) {
+    const opt = (v, cur, label) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label || v)}</option>`;
+    return `<div class="body form">
+      <label class="req">사업 이름</label><input class="f" data-f="name" value="${esc(a.name)}">
+      <label class="req">거주 유형</label><select class="f" data-f="residence.type"><option value="R9"${RES[a.residence.type] ? '' : ' selected'}>— 원문 보고 골라 주세요 —</option>${Object.entries(RES).map(([k, v]) => opt(k, a.residence.type, `${k} · ${v}`)).join('')}</select>
+      <label class="req">혜택</label><input class="f" data-f="benefit" value="${esc(a.benefit || '')}" placeholder="예: 수강료 무료, 월 30만원 지원">
+      <label>신청기간</label><span class="row2"><input class="f" type="date" data-f="apply.start" value="${esc(a.apply.start || '')}"><input class="f" type="date" data-f="apply.end" value="${esc(a.apply.end || '')}"></span>
+      <label>나이</label><span class="row2"><input class="f" type="number" data-f="age.min" placeholder="최소 (없으면 비움)" value="${a.age.min ?? ''}"><input class="f" type="number" data-f="age.max" placeholder="최대" value="${a.age.max ?? ''}"></span>
+      <label>분야</label><select class="f" data-f="category">${CATS.map((c) => opt(c, a.category)).join('')}</select>
+      <label>안내 문구</label><input class="f" data-f="apply.periodText" value="${esc(a.apply.periodText || '')}">
+      <label>기타 조건</label><input class="f" data-f="otherConditions" value="${esc((a.otherConditions || []).join(' | '))}" placeholder="소득·취업 등, | 로 구분">
+      <label>근거 원문</label><textarea class="f" data-f="evidence">${esc(a.evidence || '')}</textarea>
+      <label class="req">id</label><input class="f" data-f="id" value="${esc(a.id)}">
+    </div>${(it.related || []).length ? `<p class="body related">비슷한 기존 사업: ${it.related.map((r) => `${esc(r.id)} ${esc(r.name)}`).join(' · ')} — 같은 사업이면 '무시'를 눌러 주세요.</p>` : ''}`;
+  }
+  return '';
+}
+
 function card(it) {
   const d = state.choice[it.key];
   const a = it.after ? itemEdits(it) : null;
   const src = it.source || {};
-  let body = '';
-  if (it.kind === 'update' && a) {
-    const b = it.before.apply;
-    body = `<div class="diff">
-      <span></span><span class="h oldh">지금</span><span class="h">바꿀 값</span>
-      <span class="h">시작일</span><span class="old">${esc(b.start || '-')}</span><input type="date" data-f="apply.start" value="${esc(a.apply.start || '')}">
-      <span class="h">마감일</span><span class="old">${esc(b.end || '-')}</span><input type="date" data-f="apply.end" value="${esc(a.apply.end || '')}">
-      <span class="h">안내 문구</span><span class="old">${esc(b.periodText || '-')}</span><input data-f="apply.periodText" value="${esc(a.apply.periodText || '')}">
-      <span class="h">출처</span><span class="old"><a href="${esc(it.before.sourceUrl)}" target="_blank" rel="noopener">지금 출처</a></span><span><a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener">새 공고</a></span>
-    </div>`;
-  } else if (it.kind === 'add' && a) {
-    const opt = (v, cur, label) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label || v)}</option>`;
-    body = `<div class="form">
-      <label>id</label><input data-f="id" value="${esc(a.id)}">
-      <label>사업 이름</label><input data-f="name" value="${esc(a.name)}">
-      <label>분야</label><select data-f="category">${CATS.map((c) => opt(c, a.category)).join('')}</select>
-      <label>거주 유형</label><select data-f="residence.type"><option value="R9"${RES[a.residence.type] ? '' : ' selected'}>— 원문 보고 골라 주세요 —</option>${Object.entries(RES).map(([k, v]) => opt(k, a.residence.type, `${k} ${v}`)).join('')}</select>
-      <label>나이</label><span class="row2"><input type="number" data-f="age.min" placeholder="최소" value="${a.age.min ?? ''}"><input type="number" data-f="age.max" placeholder="최대" value="${a.age.max ?? ''}"></span>
-      <label>신청기간</label><span class="row2"><input type="date" data-f="apply.start" value="${esc(a.apply.start || '')}"><input type="date" data-f="apply.end" value="${esc(a.apply.end || '')}"></span>
-      <label>안내 문구</label><input data-f="apply.periodText" value="${esc(a.apply.periodText || '')}">
-      <label>혜택</label><input data-f="benefit" value="${esc(a.benefit || '')}" placeholder="예: 수강료 무료, 월 30만원 지원">
-      <label>기타 조건</label><input data-f="otherConditions" value="${esc((a.otherConditions || []).join(' | '))}" placeholder="소득·취업 등, | 로 구분">
-      <label>근거 원문</label><textarea data-f="evidence">${esc(a.evidence || '')}</textarea>
-    </div>${(it.related || []).length ? `<p class="src">비슷한 기존 사업: ${it.related.map((r) => `${esc(r.id)} ${esc(r.name)} (${r.score})`).join(' · ')} — 같은 사업이면 '무시'하고 해당 사업을 업데이트하세요.</p>` : ''}`;
-  }
+  const late = it.kind === 'add' && a?.apply?.end && a.apply.end < TODAY;
+  const chips = [`<span class="chip kind-${it.kind}">${KIND[it.kind][0]}</span>`];
+  if (it.policyId) chips.push(`<span class="chip id">${esc(it.policyId)}</span>`);
+  if (it.staged) chips.push('<span class="chip ready">Merge 하면 추가</span>');
+  if (late) chips.push(`<span class="chip late">마감 지남 (${esc(fmt(a.apply.end))})</span>`);
   const pr = problems(it);
-  return `<article class="card${d ? ' done-' + d : ''}" data-key="${esc(it.key)}">
-    <div class="top"><h3>${it.policyId ? `<span class="src">${esc(it.policyId)}</span> ` : ''}${esc(it.title)}</h3><span class="pill k-${it.kind}">${KIND[it.kind][0]}</span></div>
+  return `<article class="card k-${it.kind}${d ? ' decided' : ''}" data-key="${esc(it.key)}">
+    <div class="head">
+      <div class="t"><div class="chips">${chips.join('')}</div><h3>${esc(it.title)}</h3></div>
+      ${d ? `<span class="verdict ${d}">${LABEL[d]}으로 결정</span>` : ''}
+    </div>
     <p class="reason">${esc(it.reason)}</p>
-    ${it.staged ? '<p class="staged">✓ 자동으로 다 채운 새 사업이에요. 검수 PR을 Merge 하면 그대로 추가돼요. 아무것도 안 눌러도 돼요.</p>' : ''}
+    ${it.staged ? '<p class="staged">✓ 자동으로 다 채운 새 사업이에요. PR을 Merge 하면 그대로 추가돼요. 아무것도 안 눌러도 돼요.</p>' : ''}
     ${(it.notes || []).length ? `<ul class="notes">${it.notes.map((n) => `<li>⚠ ${esc(n)}</li>`).join('')}</ul>` : ''}
-    ${it.evidence ? `<blockquote><b class="${it.evidenceVerified ? 'ok' : 'bad'}">${it.evidenceVerified ? '✓ 원문에서 확인한 문장' : '✗ 원문에서 못 찾은 문장 — 직접 확인'}</b>${esc(it.evidence)}</blockquote>` : ''}
-    ${body}
-    <p class="src">${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">원문 열기</a>` : ''} ${esc(src.date || '')} ${esc(src.dept || '')} ${esc(src.noticeNo || '')} · 제안: ${esc(it.by)}</p>
-    <div class="acts">${it.options.map((o) => `<button type="button" data-d="${o}" aria-pressed="${d === o}">${it.staged && o === 'apply' ? '고쳐서 반영' : it.staged && o === 'ignore' ? '빼기' : LABEL[o]}</button>`).join('')}</div>
-    <input class="memo" data-memo placeholder="메모 (선택) — 왜 이렇게 정했는지" value="${esc(state.memo[it.key] || '')}">
+    ${it.evidence ? `<blockquote class="evi ${it.evidenceVerified ? 'ok' : 'bad'}"><b>${it.evidenceVerified ? '✓ 원문에서 확인한 문장' : '✗ 원문에서 못 찾은 문장 — 직접 확인해 주세요'}</b>${esc(it.evidence)}</blockquote>` : ''}
+    ${bodyOf(it, a)}
+    <div class="foot">
+      <div class="src">${src.url ? `<a class="open" href="${esc(src.url)}" target="_blank" rel="noopener">원문 열기 ↗</a>` : ''}<span>${[src.date && fmt(src.date), src.dept, src.noticeNo].filter(Boolean).map(esc).join(' · ')}</span><span>제안: ${esc(it.by)}</span></div>
+      <div class="acts" role="group" aria-label="결정">${it.options.map((o) => `<button type="button" data-d="${o}" aria-pressed="${d === o}">${it.staged && o === 'apply' ? '고쳐서 반영' : it.staged && o === 'ignore' ? '빼기' : LABEL[o]}</button>`).join('')}</div>
+    </div>
+    ${d ? `<p class="effect">${EFFECT[d]} 다시 누르면 결정이 취소돼요.</p>` : ''}
+    <input class="memo" data-memo placeholder="메모 (선택) — 왜 이렇게 정했는지 남겨 두면 다음 사람이 편해요" value="${esc(state.memo[it.key] || '')}">
     <div class="errs">${pr.map((m) => `<p class="err">${esc(m)}</p>`).join('')}</div>
   </article>`;
 }
@@ -222,21 +380,37 @@ function refreshCard(key) {
 function render() {
   const items = state.queue.items || [];
   const ov = state.ov || {};
-  $('#meta').innerHTML = `<span>불러온 곳: <b>${esc(state.from)}</b></span><span>만든 날: <b>${esc(state.queue.generatedAt || '-')}</b></span>
-    <span>분류: <b>${esc(state.queue.classifier || '-')}</b></span><span>대기 <b>${items.length}건</b></span>
-    <span>지금까지 반영: 업데이트 ${Object.keys(ov.updates || {}).length} · 추가 ${(ov.added || []).length} · 폐기 ${Object.keys(ov.retired || {}).length}</span>`;
-  if (!items.length) { $('#list').innerHTML = '<p class="empty">검수할 항목이 없어요. 내일 아침에 다시 확인해요.</p>'; updateCount(); return; }
-  $('#list').innerHTML = Object.keys(KIND).map((k) => {
-    const rows = items.filter((i) => i.kind === k);
-    return rows.length ? `<h2>${KIND[k][0]} <small>${KIND[k][1]} · ${rows.length}건</small></h2>${rows.map(card).join('')}` : '';
+  const cnt = (k) => items.filter((i) => i.kind === k).length;
+  $('#stats').innerHTML = `<div class="stat total"><div class="l">검수 대기</div><div class="n">${items.length}<small>건</small></div></div>`
+    + Object.keys(KIND).map((k) => `<div class="stat"><div class="l"><i style="background:${KIND[k][2]}"></i>${KIND[k][0]}</div><div class="n">${cnt(k)}<small>건</small></div></div>`).join('');
+  $('#meta').innerHTML = `<span>불러온 곳 <b>${esc(state.from)}</b></span><span>만든 날 <b>${esc(fmt(state.queue.generatedAt))}</b></span>
+    <span>분류 <b>${esc(state.queue.classifier || '-')}</b></span>
+    <span>지금까지 반영 <b>업데이트 ${Object.keys(ov.updates || {}).length} · 추가 ${(ov.added || []).length} · 폐기 ${Object.keys(ov.retired || {}).length}</b></span>`;
+  $('#filters').innerHTML = items.length ? `<div class="tabs">${[['all', '전체', items.length], ...Object.keys(KIND).map((k) => [k, KIND[k][0], cnt(k)])]
+      .filter(([k, , n]) => k === 'all' || n).map(([k, l, n]) => `<button type="button" class="tab" data-tab="${k}" aria-pressed="${state.tab === k}">${l}<span>${n}</span></button>`).join('')}</div>
+    <label class="toggle"><input type="checkbox" id="pending"${state.pending ? ' checked' : ''}> 아직 안 고른 것만</label>` : '';
+  if (!items.length) { $('#list').innerHTML = '<div class="empty"><b>검수할 항목이 없어요</b>내일 아침 점검 뒤에 다시 확인해 주세요.</div>'; updateCount(); return; }
+  const kinds = state.tab === 'all' ? Object.keys(KIND) : [state.tab];
+  const html = kinds.map((k) => {
+    const all = items.filter((i) => i.kind === k);
+    const rows = all.filter((i) => !state.pending || !state.choice[i.key]);
+    if (!all.length) return '';
+    const canKeep = all.some((i) => i.options.includes('keep') && !state.choice[i.key]);
+    return `<section class="sec"><div class="sec-h"><h2><i style="background:${KIND[k][2]}"></i>${KIND[k][0]} <small>${KIND[k][1]} · ${all.length}건</small></h2>
+      ${canKeep ? `<button type="button" class="bulk" data-bulk="${k}">남은 ${all.filter((i) => i.options.includes('keep') && !state.choice[i.key]).length}건 모두 유지</button>` : ''}</div>
+      ${rows.length ? rows.map(card).join('') : '<div class="empty" style="margin-top:8px;padding:20px">이 분류는 다 골랐어요 ✓</div>'}</section>`;
   }).join('');
+  $('#list').innerHTML = html;
   updateCount();
 }
 
 function updateCount() {
-  const n = Object.keys(state.choice).length, total = (state.queue?.items || []).length;
-  const bad = (state.queue?.items || []).some((i) => problems(i).length);
-  $('#count').textContent = `${total}건 중 ${n}건 결정${bad ? ' · 고칠 칸이 있어요' : ''}`;
+  const items = state.queue?.items || [];
+  const n = Object.keys(state.choice).length, total = items.length;
+  const bad = items.some((i) => problems(i).length);
+  $('#count').innerHTML = `<b>${total}건 중 ${n}건</b> 결정`;
+  $('#warn').textContent = bad ? '고칠 칸이 있어요' : '';
+  $('#fill').style.width = total ? `${Math.round(n / total * 100)}%` : '0';
   $('#download').disabled = $('#copy').disabled = !n || bad;
 }
 
@@ -245,13 +419,23 @@ function setPath(obj, path, val) {
   ks.slice(0, -1).forEach((k) => { o[k] = o[k] || {}; o = o[k]; });
   o[ks.at(-1)] = val;
 }
+function rerender() { const y = scrollY; render(); scrollTo(0, y); }
 
 document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab');
+  if (tab) { state.tab = tab.dataset.tab; render(); return; }
+  const bulk = e.target.closest('[data-bulk]');
+  if (bulk) {
+    let n = 0;
+    state.queue.items.filter((i) => i.kind === bulk.dataset.bulk && i.options.includes('keep') && !state.choice[i.key]).forEach((i) => { state.choice[i.key] = 'keep'; n++; });
+    rerender(); toast(`${n}건을 유지로 골랐어요. 다시 누르면 하나씩 취소할 수 있어요`); return;
+  }
   const b = e.target.closest('.acts button'); if (!b) return;
   const key = b.closest('.card').dataset.key;
   state.choice[key] === b.dataset.d ? delete state.choice[key] : (state.choice[key] = b.dataset.d);
-  const y = scrollY; render(); scrollTo(0, y);
+  rerender();
 });
+document.addEventListener('change', (e) => { if (e.target.id === 'pending') { state.pending = e.target.checked; render(); } });
 document.addEventListener('input', (e) => {
   const c = e.target.closest('.card'); if (!c) return;
   const key = c.dataset.key;
