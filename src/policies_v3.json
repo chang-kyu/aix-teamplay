@@ -1,7 +1,7 @@
 {
   "version": "v3",
-  "asOf": "2026-11-25",
-  "count": 52,
+  "asOf": "2026-12-02",
+  "count": 50,
   "policies": [
     {
       "id": "ANS012",
@@ -1355,30 +1355,6 @@
       "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1668681"
     },
     {
-      "id": "EXT015",
-      "name": "2025 농림어업총조사 조사요원",
-      "category": "교육일자리",
-      "residence": {
-        "type": "R7",
-        "label": "거주 무관"
-      },
-      "age": {
-        "min": 18,
-        "max": null
-      },
-      "benefit": "농림어가 대상 통계조사 단기 일자리 (75명, 24일)",
-      "apply": {
-        "start": "2025-10-28",
-        "end": "2025-11-10",
-        "periodText": "5년 주기 총조사",
-        "url": "https://www.affcensus.go.kr"
-      },
-      "otherConditions": [],
-      "bonus": null,
-      "evidence": "만 18세이상 사명감과 책임감이 투철한 자 (거주 조건 없음)",
-      "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1649931"
-    },
-    {
       "id": "EXT016",
       "name": "2026 지역사회건강조사 조사원",
       "category": "교육일자리",
@@ -1403,30 +1379,6 @@
       },
       "evidence": "연령 : 20세 이상 성인 / 우대: 조사지역 거주자이며 지역실정에 밝은 자",
       "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1665203"
-    },
-    {
-      "id": "EXT024",
-      "name": "2025 안산시 SNS 공모전 '안산의 □□을 담다'",
-      "category": "참여권리",
-      "residence": {
-        "type": "R7",
-        "label": "거주 무관"
-      },
-      "age": {
-        "min": null,
-        "max": null
-      },
-      "benefit": "인스타툰·릴스 공모 (최우수 100만원)",
-      "apply": {
-        "start": "2025-11-06",
-        "end": "2025-11-25",
-        "periodText": "연례 공모전(2026 일정 미정)",
-        "url": null
-      },
-      "otherConditions": [],
-      "bonus": null,
-      "evidence": "응모자격 : 안산시에 관심 있는 누구나(거주지 제한 없음)",
-      "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1654029"
     }
   ]
 }
