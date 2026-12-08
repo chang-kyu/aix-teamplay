@@ -1,6 +1,6 @@
 {
   "version": "v3",
-  "asOf": "2026-11-25",
+  "asOf": "2026-12-08",
   "count": 52,
   "policies": [
     {
@@ -1008,9 +1008,9 @@
       },
       "benefit": "어촌정착 지원금 (월 최대 110만원, 3년)",
       "apply": {
-        "start": "2026-11-17",
-        "end": "2026-12-04",
-        "periodText": "신청기간 : 2026. 11. 17.(화) ~ 2026. 12. 4.(금)",
+        "start": "2026-12-07",
+        "end": "2026-12-09",
+        "periodText": "신청기간 : 2026. 12. 7.(월) ~ 2026. 12. 9.(수)",
         "url": null
       },
       "otherConditions": [
@@ -1018,7 +1018,7 @@
       ],
       "bonus": null,
       "evidence": "(원문에 거주 조건 없음)",
-      "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1688576"
+      "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1690668"
     },
     {
       "id": "ANS028",

@@ -1,6 +1,6 @@
 {
  "version": "v3-rag2",
- "asOf": "2026-11-25",
+ "asOf": "2026-12-08",
  "policyCount": 52,
  "chunkCount": 910,
  "sections": {
@@ -512,7 +512,7 @@
   },
   "ANS025": {
    "name": "청년어촌정착지원",
-   "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1688576",
+   "sourceUrl": "https://www.ansan.go.kr/www/common/bbs/selectBbsDetail.do?key=271&bbs_code=WWW13&bbs_seq=1690668",
    "sourceLabel": "안산시 고시·공고",
    "kw": [
     "어업",
@@ -3978,8 +3978,8 @@
    "id": "ANS025#period",
    "policyId": "ANS025",
    "section": "period",
-   "text": "청년어촌정착지원 | 신청 기간\n- 접수 기간: 2026.11.17 ~ 2026.12.04\n- 안내: 신청기간 : 2026. 11. 17.(화) ~ 2026. 12. 4.(금)",
-   "say": "수집한 공고의 접수 기간은 2026.11.17 ~ 2026.12.04이에요. 안내: 신청기간 : 2026. 11. 17.(화) ~ 2026. 12. 4.(금)."
+   "text": "청년어촌정착지원 | 신청 기간\n- 접수 기간: 2026.12.07 ~ 2026.12.09\n- 안내: 신청기간 : 2026. 12. 7.(월) ~ 2026. 12. 9.(수)",
+   "say": "수집한 공고의 접수 기간은 2026.12.07 ~ 2026.12.09이에요. 안내: 신청기간 : 2026. 12. 7.(월) ~ 2026. 12. 9.(수)."
   },
   {
    "id": "ANS025#method",
