@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-11-25",
+  "asOf": "2026-12-02",
   "updates": {
     "ANS013": {
       "apply": {
@@ -13,7 +13,18 @@
       "at": "2026-11-25"
     }
   },
-  "retired": {},
+  "retired": {
+    "EXT015": {
+      "reason": "마지막 마감일(2025-11-10) 뒤 1년 넘게 새 회차가 없어요. 사업이 끝났는지 확인해 주세요.",
+      "at": "2026-12-02",
+      "from": "audit-EXT015-stale"
+    },
+    "EXT024": {
+      "reason": "마지막 마감일(2025-11-25) 뒤 1년 넘게 새 회차가 없어요. 사업이 끝났는지 확인해 주세요.",
+      "at": "2026-12-02",
+      "from": "audit-EXT024-stale"
+    }
+  },
   "added": [],
   "decided": {
     "post-1687885": {
@@ -27,6 +38,78 @@
       "at": "2026-11-25",
       "kind": "check",
       "policyId": "ANS013"
+    },
+    "post-1687420": {
+      "decision": "ignore",
+      "at": "2026-12-02",
+      "kind": "add",
+      "policyId": null
+    },
+    "audit-EXT015-stale": {
+      "decision": "retire",
+      "at": "2026-12-02",
+      "kind": "retire",
+      "policyId": "EXT015"
+    },
+    "audit-EXT024-stale": {
+      "decision": "retire",
+      "at": "2026-12-02",
+      "kind": "retire",
+      "policyId": "EXT024"
+    },
+    "audit-ANS001-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS001"
+    },
+    "audit-ANS008-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS008"
+    },
+    "audit-ANS010-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS010"
+    },
+    "audit-ANS024-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS024"
+    },
+    "audit-ANS035-halt-2026": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS035"
+    },
+    "audit-ANS038-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS038"
+    },
+    "audit-ANS039-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS039"
+    },
+    "audit-ANS040-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS040"
+    },
+    "audit-ANS048-nodate-2026Q4": {
+      "decision": "keep",
+      "at": "2026-12-02",
+      "kind": "check",
+      "policyId": "ANS048"
     }
   }
 }
